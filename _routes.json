@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "include": [
+    "/api",
+    "/api/*",
+    "/p/*",
+    "/sitemap.xml",
+    "/robots.txt"
+  ],
+  "exclude": []
+}

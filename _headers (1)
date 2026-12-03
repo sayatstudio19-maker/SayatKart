@@ -1,0 +1,32 @@
+# Same rules the shop had on Vercel (vercel.json): safe defaults for every page, and how long each kind of file may be remembered.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/app.js
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+/style.css
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+/config.js
+  Cache-Control: public, max-age=60, stale-while-revalidate=86400
+
+/*.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.jpg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.jpeg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.webp
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The push-notification worker must always be fetched fresh, and may control the whole site.
+/firebase-messaging-sw.js
+  Cache-Control: no-cache, max-age=0, must-revalidate
+  Service-Worker-Allowed: /
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600
